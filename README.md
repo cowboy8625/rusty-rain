@@ -80,9 +80,11 @@ Options:
           OPTIONS:
               all            - This shows most of the Character Groups all at once.
               alphalow       - Lower Case Alphabet Characters
+              alphanum       - Digits from 0 to 9
               alphaup        - Upper Case Alphabet Characters
               arrow          - Arrow Emojis or Fancy Characters
               bin            - All Ones and Zeros
+              braille        - Braille Patterns
               cards          - Playing Cards
               classic        - closer to what the default look is for cmatrix
               clock          - 🕑
@@ -93,10 +95,10 @@ Options:
               emojis         - This is just a bunch of random Emojis
               jap            - Japanese Characters
               large-letters  - Cool Looking Large Letters
+              lettered-cubes - Letters in squares
               moon           - 🌕
               num            - Good ol fashion Numbers
               numbered-balls - These are like pool balls
-              numbered-cubes - These are like the pool balls but just cubes
               open-source    - Open Source icon emojis
               pglangs        - These are programming language icons emojis
               plants         - Plants of sorts
