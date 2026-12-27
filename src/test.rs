@@ -158,6 +158,51 @@ snapshot!(
 );
 
 #[test]
+fn test_character_groups() {
+    let mut window = String::new();
+    let frame = 25;
+    for group in [
+        "all",
+        "alphalow",
+        "alphanum",
+        "alphaup",
+        "arrow",
+        "bin",
+        "braille",
+        "cards",
+        "classic",
+        "clock",
+        "crab",
+        "dominosh",
+        "dominosv",
+        "earth",
+        "emojis",
+        "jap",
+        "large-letters",
+        "lettered-cubes",
+        "moon",
+        "num",
+        "numbered-balls",
+        "open-source",
+        "pglangs",
+        "plants",
+        "shapes",
+        "smile",
+    ] {
+        let cli = Cli::try_parse_from(["rusty-rain", "--group", group]).unwrap();
+        let mut rain = Rain::<1024>::new(24, 10, &cli, TestClock::default());
+        for _ in 0..frame {
+            rain.clock.advance(Duration::from_millis(100));
+            rain.update();
+            rain.update_screen_buffer().unwrap();
+        }
+        writeln!(window, "--group {group}").unwrap();
+        display(frame, &mut window, &rain);
+    }
+    insta::assert_snapshot!("character_groups", window);
+}
+
+#[test]
 fn test_gen_shade_color() {
     use super::{Color, gen_shade_color};
     use pretty_assertions::assert_eq;
